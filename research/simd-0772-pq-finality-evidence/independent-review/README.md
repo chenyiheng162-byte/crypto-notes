@@ -6,7 +6,7 @@ An offline rerun, scope review and fixture extension for the [draft in the paren
 
 - The model results reproduce: 16 of 16 Lean obligations, 38 of 38 cases with all 5 invalid inputs rejected, and all 98 raw receipts byte for byte.
 - `check.sh` does **not** pass with the Lean 4.36.0 it pins. The committed proof receipt was made with Lean 4.37.1, and under 4.36.0 the script rejects it. [REVIEW.md](REVIEW.md) has the evidence, seven smaller findings, and a line-by-line reading of the 16 statements.
-- The extension adds 74 cases, 52 of them negative, and 6 Lean obligations. The baseline functions agree with an independent reference everywhere it was compared.
+- The extension adds 107 cases, 63 of them negative, and 6 Lean obligations. The baseline functions agree with an independent reference everywhere it was compared.
 
 ## Reproduce
 
@@ -18,7 +18,7 @@ git init -q /tmp/crust && git -C /tmp/crust fetch -q --depth 1 https://github.co
 CRUST=/tmp/crust/crust research/simd-0772-pq-finality-evidence/independent-review/verify.sh
 ```
 
-`verify.sh` checks [SHA256SUMS](SHA256SUMS), recomputes every receipt in a temporary directory and compares bytes. It took 49 seconds on a GitHub-hosted Linux runner. Crust gives each Lean step 180 seconds, so on a heavily loaded machine an obligation can be reported as failed; the script prints the reason.
+`verify.sh` checks [SHA256SUMS](SHA256SUMS), recomputes every receipt in a temporary directory and compares bytes. It takes about a minute on a GitHub-hosted Linux runner. Crust gives each Lean step 180 seconds, so on a heavily loaded machine an obligation can be reported as failed; the script prints the reason.
 
 ## What was checked
 
@@ -42,9 +42,9 @@ The three kinds of evidence are separate sections of [review-receipt.json](recei
 - `u64_safe_domain`: when `stake <= total <= 3689348814741910323`, neither product in the threshold test overflows.
 - `assertion_needs_each_condition`, `repeated_ballot_counts_once`, `missing_epoch_two_stops_reporting`.
 
-**Fixtures** ([fixtures.json](fixtures.json)) run through `crust eval`: exact thresholds and one unit either side, rounding, u64 limits, zero weights, repeated and unknown voters, skipped, repeated, shifted and reordered epochs, wrong record labels, and single-epoch evidence mixed into a joint chain. Expected results were committed before the first run, and all 74 matched on it.
+**Fixtures** ([fixtures.json](fixtures.json)) run through `crust eval`: exact thresholds and one unit either side, rounding, u64 limits, zero weights, repeated and unknown voters, skipped, repeated, shifted and reordered epochs, wrong record labels, and single-epoch evidence mixed into a joint chain. The `slots` group gives every identity, ballot slot and arrival slot its own weight or position, so reading the wrong one changes the answer; I added it after changing single tokens in the models showed that the first 74 cases missed such swaps. Both batches of expected results were committed before their first run, and all 74 and then all 33 matched.
 
-**Fault injection**: 21 deliberate faults in the models, all caught by the fixtures. Six of the 12 faults in the baseline model pass all 38 baseline cases. My first version of one fault (`gap-skipped`) had no effect on the function under test, so I moved it.
+**Fault injection**: 24 deliberate faults in the models, all caught by the fixtures. Seven of the 13 faults in the baseline model pass all 38 baseline cases. My first version of one fault (`gap-skipped`) had no effect on the function under test, so I moved it.
 
 The baseline takes signer sets and per-epoch verdicts as finished inputs, so repeated voters and epoch labels needed a small extra model, [labelled_evidence.crust](model/labelled_evidence.crust). The reference, [reference.py](reference.py), uses exact fractions and sets and shares no code with Crust.
 

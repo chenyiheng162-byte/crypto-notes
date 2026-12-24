@@ -1,10 +1,10 @@
 {
  "artifacts_sha256": {
   "fixtures/fixtures.json": "746868f7188d9e14334ff5a272da2f4de524068e6ed2b5d4b04b9806ff3cccb9",
-  "independent-review/fixtures.json": "980f03f90fb74f3adb5e10d5d5079d58fa0238251030ae572d85cc7ca561152a",
+  "independent-review/fixtures.json": "f4c5d44d7e0d3c899200926ac2e0f887d659c6b2e295b73122b5af7ad1b8f3f4",
   "independent-review/model/labelled_evidence.crust": "e229485dd9ea1a53f3ec0826d0a1505ac4d8b4d61385022d0fb5eccc033f928b",
   "independent-review/reference.py": "85f28917fead48b019d7c073336b51ac22cb4faabb2ce6c62be93ec9aa5e4778",
-  "independent-review/run_review.py": "6d60b2fa6bcb3aaeb9a598997f82129a68eb12d30de4a01f84aaf6b06ef8ef1a",
+  "independent-review/run_review.py": "5c7d14845859c88348db893301899dd69675a2023ea1eb81f466185f22f4768e",
   "independent-review/spec/labelled_evidence.crust": "55e0ab12ea2171954d789c185d9e766670acb6c4600f88005e4923214446d561",
   "model/pq_finality_evidence.crust": "64389abc72d885d4da70e38406ee9e57f4ba7b7cb67f88f4e3f310ef2dccefff",
   "run_fixtures.py": "276886d64c3011fe25cdb8048074e6378cb0c75944dbad56a2191ec88a63602d",
@@ -85,8 +85,8 @@
   }
  },
  "fault_injection": {
-  "baseline_model_faults": 12,
-  "faults": 21,
+  "baseline_model_faults": 13,
+  "faults": 24,
   "results": [
    {
     "baseline_fixtures_failing": [
@@ -259,6 +259,18 @@
     ]
    },
    {
+    "baseline_fixtures_failing": [],
+    "fault": "overlap-weight-swap",
+    "meaning": "overlap uses the weight of another identity",
+    "model": "baseline",
+    "review_fixtures_failing": [
+     "SL-06",
+     "SL-07",
+     "SL-09",
+     "SL-10"
+    ]
+   },
+   {
     "fault": "ballots-summed",
     "meaning": "repeated ballots of voter 1 are summed",
     "model": "labelled",
@@ -315,7 +327,9 @@
     "review_fixtures_failing": [
      "CO-11",
      "MX-04",
-     "MX-05"
+     "MX-05",
+     "SL-27",
+     "SL-30"
     ]
    },
    {
@@ -326,7 +340,11 @@
      "CO-04",
      "CO-07",
      "CO-11",
-     "MX-04"
+     "MX-04",
+     "SL-27",
+     "SL-29",
+     "SL-31",
+     "SL-33"
     ]
    },
    {
@@ -339,7 +357,16 @@
      "CO-05",
      "CO-09",
      "CO-10",
-     "MX-05"
+     "MX-05",
+     "SL-22",
+     "SL-23",
+     "SL-24",
+     "SL-28",
+     "SL-29",
+     "SL-30",
+     "SL-31",
+     "SL-32",
+     "SL-33"
     ]
    },
    {
@@ -354,7 +381,37 @@
      "CO-09",
      "CO-10",
      "CO-12",
-     "MX-05"
+     "MX-05",
+     "SL-25",
+     "SL-28",
+     "SL-29",
+     "SL-30",
+     "SL-31",
+     "SL-32",
+     "SL-33"
+    ]
+   },
+   {
+    "fault": "ballot-slot-dropped",
+    "meaning": "the fifth ballot is never read",
+    "model": "labelled",
+    "review_fixtures_failing": [
+     "SL-12",
+     "SL-13",
+     "SL-14",
+     "SL-15",
+     "SL-18",
+     "SL-19"
+    ]
+   },
+   {
+    "fault": "verdict-slot-swap",
+    "meaning": "the fourth proof uses the verdict of the third",
+    "model": "labelled",
+    "review_fixtures_failing": [
+     "SL-26",
+     "SL-28",
+     "SL-31"
     ]
    }
   ],
@@ -365,11 +422,12 @@
    "wrong-total",
    "no-commitment",
    "no-possession",
-   "no-signature"
+   "no-signature",
+   "overlap-weight-swap"
   ]
  },
  "fixtures": {
-  "as_expected": 74,
+  "as_expected": 107,
   "by_group": {
    "ballots": {
     "as_expected": 14,
@@ -396,6 +454,11 @@
     "cases": 5,
     "negative": 4
    },
+   "slots": {
+    "as_expected": 33,
+    "cases": 33,
+    "negative": 11
+   },
    "threshold": {
     "as_expected": 17,
     "cases": 17,
@@ -407,9 +470,9 @@
     "negative": 12
    }
   },
-  "cases": 74,
-  "crust_eval_calls": 94,
-  "negative_cases": 52,
+  "cases": 107,
+  "crust_eval_calls": 127,
+  "negative_cases": 63,
   "results": [
    {
     "as_expected": true,
@@ -1416,6 +1479,435 @@
     "observed": [
      "ok",
      false
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "e803ab60d3c1ed6ed3ab65117433f1de87fd6221c1d2db455f4fee8b9c047a74"
+    ],
+    "group": "slots",
+    "id": "SL-01",
+    "negative": false,
+    "observed": [
+     "ok",
+     63
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "dcd4f3f8e5924ba23a90bbab35fd94ae9ecb9e26dd31d6bc15679f06c4d91e57"
+    ],
+    "group": "slots",
+    "id": "SL-02",
+    "negative": false,
+    "observed": [
+     "ok",
+     21
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "103d1c7cb80440b41b7bf1f50072cd6bff929d39d64e30bb5636e986b3f87386"
+    ],
+    "group": "slots",
+    "id": "SL-03",
+    "negative": false,
+    "observed": [
+     "ok",
+     38
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "81eecbc9a5b886f5aa0de3f2734329121aebd413068f174051b0f6edde41945a"
+    ],
+    "group": "slots",
+    "id": "SL-04",
+    "negative": false,
+    "observed": [
+     "ok",
+     56
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "73b15725da50e14589ee7f41afeaee7999dc9f2049feafdf495a2bbe7e89998a"
+    ],
+    "group": "slots",
+    "id": "SL-05",
+    "negative": false,
+    "observed": [
+     "ok",
+     21
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "5d51312bbca491a952ac666414b466f0cea6ea7b1b8da3c44a1cb50695de325b"
+    ],
+    "group": "slots",
+    "id": "SL-06",
+    "negative": false,
+    "observed": [
+     "ok",
+     38
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "3b7a0ccc3cb771304f0dec46eb62c2c5ddd6fe4809a219f671364c9fee20ca2a"
+    ],
+    "group": "slots",
+    "id": "SL-07",
+    "negative": false,
+    "observed": [
+     "ok",
+     56
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "7349a5e22361925ba5158c5d5a6d3aa2a1aa555fd8e2762cb37164431e153d0a"
+    ],
+    "group": "slots",
+    "id": "SL-08",
+    "negative": false,
+    "observed": [
+     "ok",
+     21
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "8363b907deca2b4867ac3ddf85cd671ef8a9fac46788eee340eba974a5dc93c3"
+    ],
+    "group": "slots",
+    "id": "SL-09",
+    "negative": false,
+    "observed": [
+     "ok",
+     38
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "b94b25501953a1d4e018963c5442cdd6a90cfcd0bbe184939d7c07fdd6c0ce63"
+    ],
+    "group": "slots",
+    "id": "SL-10",
+    "negative": false,
+    "observed": [
+     "ok",
+     56
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "ba6868d6b1d0c390413b53c1f7de2b111f7da00b3b6bab4efb1ec4e39d459e1b"
+    ],
+    "group": "slots",
+    "id": "SL-11",
+    "negative": false,
+    "observed": [
+     "ok",
+     15
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "8795fed25ae71cec1d7263e2b6a5adb6a0bd87ab6066b8f2b6a9d025f7cd3311"
+    ],
+    "group": "slots",
+    "id": "SL-12",
+    "negative": false,
+    "observed": [
+     "ok",
+     15
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "f842077f02eab9d4e2855f9303695fc6b3d4bd1324a285b369d27a4a130d26bc"
+    ],
+    "group": "slots",
+    "id": "SL-13",
+    "negative": false,
+    "observed": [
+     "ok",
+     15
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "35b01e4d93b3a33cde54d27eb8609a815f90b4588e0e29282f6f58bc1e7b30b0"
+    ],
+    "group": "slots",
+    "id": "SL-14",
+    "negative": false,
+    "observed": [
+     "ok",
+     15
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "8bb211002b9bbc7ded8196afdd5a89c0ab483f85f69c9c980dedc8370610b422"
+    ],
+    "group": "slots",
+    "id": "SL-15",
+    "negative": false,
+    "observed": [
+     "ok",
+     15
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "e4270a269c100418a79a3cacda15feff55ae7057c69399edfc2a468059d03813"
+    ],
+    "group": "slots",
+    "id": "SL-16",
+    "negative": false,
+    "observed": [
+     "ok",
+     true
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "d47e01d10252250a5df2c721bc722655b66db01e7d2c743a7a0596d75eed8c9c"
+    ],
+    "group": "slots",
+    "id": "SL-17",
+    "negative": false,
+    "observed": [
+     "ok",
+     true
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "281d69d0c2ad969f9d239bc5509b79f74dbab34a0cb7194354f15af22699f00e"
+    ],
+    "group": "slots",
+    "id": "SL-18",
+    "negative": false,
+    "observed": [
+     "ok",
+     true
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "06d32f8a817fd678684308e6848a9539b9be4c6e7192257ee67f253637adaa4c"
+    ],
+    "group": "slots",
+    "id": "SL-19",
+    "negative": false,
+    "observed": [
+     "ok",
+     true
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "a81f38c486421460c96d962a0d5ba50f092edfd27796fb96d57ba8e77dc0a71e"
+    ],
+    "group": "slots",
+    "id": "SL-20",
+    "negative": true,
+    "observed": [
+     "ok",
+     false
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "7e7cb495adc0eff4ecbcee575368d87fdd217f31c85f45a7cbd22a660fb64bfa"
+    ],
+    "group": "slots",
+    "id": "SL-21",
+    "negative": true,
+    "observed": [
+     "ok",
+     false
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "3756a4d9930157570d337f6fb315162a8f09df3c51564d3f453b8c73128c8cc9"
+    ],
+    "group": "slots",
+    "id": "SL-22",
+    "negative": false,
+    "observed": [
+     "ok",
+     4
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "6f6b55629d22ddc1473d0be93a1556c93716c15b1b0b8007bc621fad03615b5b"
+    ],
+    "group": "slots",
+    "id": "SL-23",
+    "negative": false,
+    "observed": [
+     "ok",
+     4
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "c35dd439fc06f17f94d993cd5d8cab315dc237265775482995814f249ee48564"
+    ],
+    "group": "slots",
+    "id": "SL-24",
+    "negative": false,
+    "observed": [
+     "ok",
+     4
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "467d34808ccd354814b9d52b64e0fbb78490dc171d972bc9da341c8bd5a2fd22"
+    ],
+    "group": "slots",
+    "id": "SL-25",
+    "negative": true,
+    "observed": [
+     "ok",
+     2
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "9fb0df2a74c06d87e4890fe2dcdab64b00bd1f7209fda190ba453449f2be5817"
+    ],
+    "group": "slots",
+    "id": "SL-26",
+    "negative": true,
+    "observed": [
+     "ok",
+     3
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "532b371bb128579112b54ce69eedce6d3f4721e63fb469ccb92004cc4ced6ba9"
+    ],
+    "group": "slots",
+    "id": "SL-27",
+    "negative": true,
+    "observed": [
+     "ok",
+     1
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "92d385e543e42cfaf44a7f5737fc3959d01414835a7a6f2d45388274e916c446"
+    ],
+    "group": "slots",
+    "id": "SL-28",
+    "negative": true,
+    "observed": [
+     "ok",
+     3
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "b61f28674a79839000b93ab6e1bafd5d3be2e36bf107c768cb5c11c44732f223"
+    ],
+    "group": "slots",
+    "id": "SL-29",
+    "negative": true,
+    "observed": [
+     "ok",
+     1
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "c1c42ebd16d9593d3517db900d394943f57344118394b40c283a0de7fc37328a"
+    ],
+    "group": "slots",
+    "id": "SL-30",
+    "negative": true,
+    "observed": [
+     "ok",
+     3
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "1761165095c627242a23022e4613a93b00fbb75f4720ebc9d7323c236249cbf1"
+    ],
+    "group": "slots",
+    "id": "SL-31",
+    "negative": true,
+    "observed": [
+     "ok",
+     1
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "b210104db21ec8b16491035da6624295f6693ecb25aa6ecd070d19afed8f03f8"
+    ],
+    "group": "slots",
+    "id": "SL-32",
+    "negative": true,
+    "observed": [
+     "ok",
+     3
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "a37207bfad608e1ab85266dec77f63ee09ce6fa6b93e831867507f316af6057c"
+    ],
+    "group": "slots",
+    "id": "SL-33",
+    "negative": true,
+    "observed": [
+     "ok",
+     1
     ]
    }
   ]

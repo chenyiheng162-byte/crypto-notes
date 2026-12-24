@@ -36,7 +36,7 @@ The raw receipts themselves are fine: all 98 match a fresh run byte for byte, an
 
 **4. `commitment_alone_is_not_finality` covers one input, not all.** Its statement (`spec/pq_finality_model.crust:132`) quantifies over `p s t` and never uses them; it says only that (true, false, false, false) gives false. `EVIDENCE.md:32` files it under "all boolean inputs, finite domain". More generally, the FN cases and the three obligations on this predicate would still pass if the predicate ignored the commitment, the proof of possession or the signature. The new obligation `assertion_needs_each_condition` covers all 16 rows.
 
-**5. The 38 cases miss three arithmetic faults.** Every joint-epoch case has total 100 in both epochs. The cases therefore still pass if the threshold is rounded down to an integer, if the total is divided before multiplying, or if the E+1 stake is measured against the total of E. The new fixtures catch all three.
+**5. The 38 cases miss some arithmetic faults.** Every joint-epoch case has total 100 in both epochs. The cases therefore still pass if the threshold is rounded down to an integer, if the total is divided before multiplying, or if the E+1 stake is measured against the total of E. They also pass if `overlap6` (`model/pq_finality_evidence.crust:57`) uses another identity's weight for aster, dogwood, elm or fir, because the overlap cases only ever put birch or cedar in both sets. The new fixtures catch all of these.
 
 **6. The u64 statements are too broad.**
 

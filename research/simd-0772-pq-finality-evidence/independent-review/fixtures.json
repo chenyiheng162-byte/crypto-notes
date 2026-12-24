@@ -1,6 +1,6 @@
 {
  "schema": "simd-0772-review-fixtures/v1",
- "note": "Synthetic. Expected results were written from the definitions before any case was run.",
+ "note": "Synthetic. Expected results were written from the definitions before the first run of each case; the SL group was added after the others had run.",
  "cases": [
   {"id": "TH-01", "group": "threshold", "kind": "call", "model": "baseline", "fn": "sixty_percent", "args": [3, 5], "expect": {"value": true}, "negative": false, "why": "3 of 5 is exactly 60%"},
   {"id": "TH-02", "group": "threshold", "kind": "call", "model": "baseline", "fn": "sixty_percent", "args": [2, 5], "expect": {"value": false}, "negative": true, "why": "one unit below 3 of 5"},
