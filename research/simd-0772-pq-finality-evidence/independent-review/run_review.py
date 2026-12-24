@@ -347,6 +347,7 @@ FAULTS = [
     ("no-possession", "baseline", "commitmentRecorded && popVerified && signatureValid", "commitmentRecorded && signatureValid", "proof of possession ignored"),
     ("no-signature", "baseline", "commitmentRecorded && popVerified && signatureValid", "commitmentRecorded && popVerified", "signature ignored"),
     ("no-thresholds", "baseline", "signatureValid && thresholdsMet", "signatureValid", "thresholds ignored"),
+    ("overlap-weight-swap", "baseline", "counted(a6 && b6, w6)", "counted(a6 && b6, w5)", "overlap uses the weight of another identity"),
     ("ballots-summed", "labelled", "    counted(cast_by(1, b1, b2, b3, b4, b5), w1) + counted(cast_by(2, b1, b2, b3, b4, b5), w2)",
      "    counted(b1 == 1, w1) + counted(b2 == 1, w1) + counted(b3 == 1, w1) + counted(b4 == 1, w1) + counted(b5 == 1, w1)\n        + counted(cast_by(2, b1, b2, b3, b4, b5), w2)", "repeated ballots of voter 1 are summed"),
     ("any-epoch-member", "labelled", "voted && wE > 0 && wN > 0", "voted", "S includes voters admitted in one epoch only"),
@@ -359,6 +360,8 @@ FAULTS = [
      "(k == 1 && e1 == k && d1) || (k == 2 && e2 == k && d2) || (k == 3 && e3 == k && d3) || (k == 4 && e4 == k && d4)", "late proofs cannot fill a gap"),
     ("count-proofs", "labelled", "(e1 == k && d1) || (e2 == k && d2) || (e3 == k && d3) || (e4 == k && d4)",
      "(k == 1 && d1) || (k == 2 && d2) || (k == 3 && d3) || (k == 4 && d4)", "proofs counted by position, labels unused"),
+    ("ballot-slot-dropped", "labelled", " || b5 == id", "", "the fifth ballot is never read"),
+    ("verdict-slot-swap", "labelled", "(e4 == k && d4)", "(e4 == k && d3)", "the fourth proof uses the verdict of the third"),
 ]
 
 

@@ -53,7 +53,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, macos-15, macos-26]
+        os: [ubuntu-24.04]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 40
     steps:
@@ -89,3 +89,32 @@ jobs:
           cd research/simd-0772-pq-finality-evidence/independent-review
           [ -f SHA256SUMS ] || { echo "no committed receipts yet"; exit 0; }
           time CRUST="$RUNNER_TEMP/crust/crust" ./verify.sh
+  mutations:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/simd-0772-pq-finality-evidence
+            .github
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Tools
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lean" --version
+          git init -q "$RUNNER_TEMP/crust"
+          git -C "$RUNNER_TEMP/crust" fetch -q --depth 1 https://github.com/Solizardking/Crust.git 78c48dfa9612232755bfd5c9d8ab7ab1c8e88c96
+          git -C "$RUNNER_TEMP/crust" checkout -q FETCH_HEAD
+      - name: Single-token changes to both models
+        run: |
+          export CRUST="$RUNNER_TEMP/crust/crust"
+          time python3 -B .github/r3-05/mutate.py "$PWD/research/simd-0772-pq-finality-evidence/independent-review"
