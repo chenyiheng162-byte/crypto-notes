@@ -1,7 +1,7 @@
 {
  "artifacts_sha256": {
   "fixtures/fixtures.json": "746868f7188d9e14334ff5a272da2f4de524068e6ed2b5d4b04b9806ff3cccb9",
-  "independent-review/fixtures.json": "f4c5d44d7e0d3c899200926ac2e0f887d659c6b2e295b73122b5af7ad1b8f3f4",
+  "independent-review/fixtures.json": "ab52b0df20fad19ff9cd6424b735566f2927a170940a38c9f23500e1c3a4b402",
   "independent-review/model/labelled_evidence.crust": "e229485dd9ea1a53f3ec0826d0a1505ac4d8b4d61385022d0fb5eccc033f928b",
   "independent-review/reference.py": "85f28917fead48b019d7c073336b51ac22cb4faabb2ce6c62be93ec9aa5e4778",
   "independent-review/run_review.py": "5c7d14845859c88348db893301899dd69675a2023ea1eb81f466185f22f4768e",
