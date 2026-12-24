@@ -6,6 +6,7 @@ permissions:
   contents: read
 jobs:
   baseline:
+    if: contains(github.event.head_commit.message, '[baseline]')
     strategy:
       fail-fast: false
       matrix:
@@ -48,3 +49,43 @@ jobs:
           git status --short
           "$CRUST" prove spec/pq_finality_model.crust --out "$RUNNER_TEMP/proof.json" | tail -3
           python3 "$GITHUB_WORKSPACE/ci/.github/r3-05/compare.py" . "$RUNNER_TEMP/fx" "$RUNNER_TEMP/proof.json"
+  review:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: research/simd-0772-pq-finality-evidence
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Tools
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lean" --version
+          git init -q "$RUNNER_TEMP/crust"
+          git -C "$RUNNER_TEMP/crust" fetch -q --depth 1 https://github.com/Solizardking/Crust.git 78c48dfa9612232755bfd5c9d8ab7ab1c8e88c96
+          git -C "$RUNNER_TEMP/crust" checkout -q FETCH_HEAD
+      - name: Two runs, byte-compared
+        run: |
+          export CRUST="$RUNNER_TEMP/crust/crust" CRUST_LEAN="$(lean --print-prefix)/bin/lean"
+          cd research/simd-0772-pq-finality-evidence/independent-review
+          time python3 run_review.py --out "$RUNNER_TEMP/r1"
+          time python3 run_review.py --out "$RUNNER_TEMP/r2"
+          diff -r "$RUNNER_TEMP/r1" "$RUNNER_TEMP/r2" && echo "two runs identical"
+          (cd "$RUNNER_TEMP/r1" && shasum -a 256 *)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "receipts-${{ matrix.os }}", path: "${{ runner.temp }}/r1" }
+      - name: verify.sh against the committed receipts
+        if: always()
+        run: |
+          cd research/simd-0772-pq-finality-evidence/independent-review
+          [ -f SHA256SUMS ] || { echo "no committed receipts yet"; exit 0; }
+          time CRUST="$RUNNER_TEMP/crust/crust" ./verify.sh

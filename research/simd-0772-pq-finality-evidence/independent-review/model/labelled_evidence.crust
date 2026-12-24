@@ -1,0 +1,88 @@
+// Review extension of the SIMD 0772 offline model. Standalone Crust functions for `crust eval`.
+// Synthetic only: no network, no keys, no signatures. Whether a ballot is valid and
+// what weight an identity has are GIVEN inputs.
+//
+// The baseline model takes the signer set S and "epoch K has a direct proof" as finished
+// booleans, so it cannot express a repeated voter, an identity missing from one epoch
+// record, or a proof labelled with the wrong epoch. Those steps are modelled here.
+// The first block repeats baseline functions unchanged (run_review.py compares them).
+
+// ---- unchanged from ../model/pq_finality_evidence.crust ----
+fn counted(inS: bool, w: u64) -> u64 {
+    if inS { w } else { 0 }
+}
+fn sixty_percent(stake: u64, total: u64) -> bool {
+    5 * stake >= 3 * total
+}
+fn direct_proof(stakeE: u64, totalE: u64, stakeN: u64, totalN: u64) -> bool {
+    sixty_percent(stakeE, totalE) && sixty_percent(stakeN, totalN)
+}
+fn reported1(d1: bool) -> bool { d1 }
+fn reported2(d1: bool, d2: bool) -> bool { reported1(d1) && d2 }
+fn reported3(d1: bool, d2: bool, d3: bool) -> bool { reported2(d1, d2) && d3 }
+fn reported4(d1: bool, d2: bool, d3: bool, d4: bool) -> bool { reported3(d1, d2, d3) && d4 }
+fn last_reported_epoch(d1: bool, d2: bool, d3: bool, d4: bool) -> u64 {
+    if reported1(d1) {
+        if reported2(d1, d2) {
+            if reported3(d1, d2, d3) {
+                if reported4(d1, d2, d3, d4) { 4 } else { 3 }
+            } else { 2 }
+        } else { 1 }
+    } else { 0 }
+}
+
+// ---- ballots: a list of five voter ids, with repeats allowed ----
+// Identities are 1 to 4. Id 0 is an empty slot; any other id is unknown and adds nothing.
+
+fn cast_by(id: u64, b1: u64, b2: u64, b3: u64, b4: u64, b5: u64) -> bool {
+    b1 == id || b2 == id || b3 == id || b4 == id || b5 == id
+}
+
+// Weight of the SET of voters: a repeated ballot counts once.
+fn set_tally(b1: u64, b2: u64, b3: u64, b4: u64, b5: u64,
+             w1: u64, w2: u64, w3: u64, w4: u64) -> u64 {
+    counted(cast_by(1, b1, b2, b3, b4, b5), w1) + counted(cast_by(2, b1, b2, b3, b4, b5), w2)
+        + counted(cast_by(3, b1, b2, b3, b4, b5), w3) + counted(cast_by(4, b1, b2, b3, b4, b5), w4)
+}
+
+// In S: voted, and admitted (nonzero weight) in both records.
+fn in_s(voted: bool, wE: u64, wN: u64) -> bool {
+    voted && wE > 0 && wN > 0
+}
+
+// The joint rule from raw ballots and two records. S is derived here, not supplied.
+fn joint_from_ballots(b1: u64, b2: u64, b3: u64, b4: u64, b5: u64,
+                      e1: u64, e2: u64, e3: u64, e4: u64,
+                      n1: u64, n2: u64, n3: u64, n4: u64) -> bool {
+    let s1 = in_s(cast_by(1, b1, b2, b3, b4, b5), e1, n1);
+    let s2 = in_s(cast_by(2, b1, b2, b3, b4, b5), e2, n2);
+    let s3 = in_s(cast_by(3, b1, b2, b3, b4, b5), e3, n3);
+    let s4 = in_s(cast_by(4, b1, b2, b3, b4, b5), e4, n4);
+    direct_proof(counted(s1, e1) + counted(s2, e2) + counted(s3, e3) + counted(s4, e4),
+                 e1 + e2 + e3 + e4,
+                 counted(s1, n1) + counted(s2, n2) + counted(s3, n3) + counted(s4, n4),
+                 n1 + n2 + n3 + n4)
+}
+
+// ---- epoch labels ----
+
+// A proof for a block in epochE must use the records of epochE and epochE + 1.
+fn linked_direct(epochE: u64, epochN: u64, stakeE: u64, totalE: u64,
+                 stakeN: u64, totalN: u64) -> bool {
+    epochN == epochE + 1 && direct_proof(stakeE, totalE, stakeN, totalN)
+}
+
+// Four received proofs in arrival order: (epoch label, verified as direct).
+fn has_direct(k: u64, e1: u64, d1: bool, e2: u64, d2: bool,
+              e3: u64, d3: bool, e4: u64, d4: bool) -> bool {
+    (e1 == k && d1) || (e2 == k && d2) || (e3 == k && d3) || (e4 == k && d4)
+}
+
+// Last epoch reported after all four arrived; epochs count from activation, starting at 1.
+fn last_from_labels(e1: u64, d1: bool, e2: u64, d2: bool,
+                    e3: u64, d3: bool, e4: u64, d4: bool) -> u64 {
+    last_reported_epoch(has_direct(1, e1, d1, e2, d2, e3, d3, e4, d4),
+                        has_direct(2, e1, d1, e2, d2, e3, d3, e4, d4),
+                        has_direct(3, e1, d1, e2, d2, e3, d3, e4, d4),
+                        has_direct(4, e1, d1, e2, d2, e3, d3, e4, d4))
+}
