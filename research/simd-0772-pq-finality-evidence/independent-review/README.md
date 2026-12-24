@@ -18,7 +18,7 @@ git init -q /tmp/crust && git -C /tmp/crust fetch -q --depth 1 https://github.co
 CRUST=/tmp/crust/crust research/simd-0772-pq-finality-evidence/independent-review/verify.sh
 ```
 
-`verify.sh` checks [SHA256SUMS](SHA256SUMS), recomputes every receipt in a temporary directory and compares bytes. It took @@TIMES@@ on GitHub-hosted runners.
+`verify.sh` checks [SHA256SUMS](SHA256SUMS), recomputes every receipt in a temporary directory and compares bytes. It took 49 seconds on a GitHub-hosted Linux runner. Crust gives each Lean step 180 seconds, so on a heavily loaded machine an obligation can be reported as failed; the script prints the reason.
 
 ## What was checked
 
