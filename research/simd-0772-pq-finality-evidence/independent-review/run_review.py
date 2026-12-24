@@ -438,6 +438,8 @@ def theorems(out, lean):
             if who == "baseline":
                 row["axioms_in_committed_receipt"] = axioms_then[o["name"]]
             rows.append(row)
+            if row["status"] != "proved":
+                print(f"{who} {o['name']}: {o['reason']} {[a['detail'] for a in o['attempts']]}", file=sys.stderr)
         sections[who] = {"obligations": len(rows), "proved": sum(r["status"] == "proved" for r in rows),
                          "lean": receipt["checker"]["version"], "receipt": path.name, "receipt_sha256": sha(path.read_bytes()),
                          "forbidden_constructs": re.findall(r"\b(?:sorry|admit|native_decide|axiom)\b", spec.read_text()),
