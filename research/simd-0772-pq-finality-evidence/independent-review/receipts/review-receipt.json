@@ -1,0 +1,1758 @@
+{
+ "artifacts_sha256": {
+  "fixtures/fixtures.json": "746868f7188d9e14334ff5a272da2f4de524068e6ed2b5d4b04b9806ff3cccb9",
+  "independent-review/fixtures.json": "980f03f90fb74f3adb5e10d5d5079d58fa0238251030ae572d85cc7ca561152a",
+  "independent-review/model/labelled_evidence.crust": "e229485dd9ea1a53f3ec0826d0a1505ac4d8b4d61385022d0fb5eccc033f928b",
+  "independent-review/reference.py": "85f28917fead48b019d7c073336b51ac22cb4faabb2ce6c62be93ec9aa5e4778",
+  "independent-review/run_review.py": "3284161502da82bd770c891bb51553f3125ec9cb83805e24f7c80b6de79063d3",
+  "independent-review/spec/labelled_evidence.crust": "55e0ab12ea2171954d789c185d9e766670acb6c4600f88005e4923214446d561",
+  "model/pq_finality_evidence.crust": "64389abc72d885d4da70e38406ee9e57f4ba7b7cb67f88f4e3f310ef2dccefff",
+  "run_fixtures.py": "276886d64c3011fe25cdb8048074e6378cb0c75944dbad56a2191ec88a63602d",
+  "spec/pq_finality_model.crust": "a136dae4fbac9a24fe2e1ac9ae587e078a941ac1b007b05399e29755c70bd54e"
+ },
+ "baseline_replay": {
+  "cases": 38,
+  "joint_cases_whose_signer_set_is_not_voters_admitted_in_both": [],
+  "passed": 38,
+  "raw_receipts_committed": 98,
+  "raw_receipts_compared": 98,
+  "raw_receipts_differing": []
+ },
+ "checks": {
+  "baseline 16 obligations proved with the pinned Lean": true,
+  "baseline 38 cases and 98 raw receipts reproduced": true,
+  "every injected fault detected": true,
+  "exhaustive: no disagreement, no bound violation": true,
+  "review fixtures as expected": true,
+  "review theorems proved by the supplied proofs": true,
+  "sampled: no disagreement, no bound violation": true,
+  "shared functions identical": true
+ },
+ "exhaustive": {
+  "ballot_lists": {
+   "comparisons": 7776,
+   "disagreements": 0,
+   "domain": "every list of 5 ballots over ids 0..5, weights 3, 1, 2, 0 (7776 lists)",
+   "expected_errors": 0,
+   "first_disagreements": [],
+   "transcript_sha256": "14e853a95ec1a539d3d237acbbe93c29d94cc6725d138c17b0e45d1bf30ddc90"
+  },
+  "boolean_tables": {
+   "comparisons": 96,
+   "disagreements": 0,
+   "domain": "all 16 rows of reported1..4, last_reported_epoch and finality_assertion_supported",
+   "expected_errors": 0,
+   "first_disagreements": [],
+   "transcript_sha256": "f594c6e58cef94147046c1043fdec54a66a70cc49486fe04087706001cee671b"
+  },
+  "joint_records": {
+   "accepted": 5594,
+   "accepted_without_any_ballot": 1,
+   "comparisons": 32768,
+   "disagreements": 0,
+   "domain": "3 identities, every weight 0..3 in both epochs, every voter set (32768 cases)",
+   "expected_errors": 0,
+   "first_disagreements": [],
+   "transcript_sha256": "ea2f4af8df53e4d03d4c8406e3e3de69f46f4bd820e9aab88468814b7277e4a7"
+  },
+  "proof_sequences": {
+   "comparisons": 20736,
+   "disagreements": 0,
+   "domain": "every arrival sequence of 4 proofs, labels 0..5, valid or not (20736 sequences)",
+   "expected_errors": 0,
+   "first_disagreements": [],
+   "transcript_sha256": "c02ae138397261d3c2d208d86d0ed7600a4232585c6323a4f5682bfa43d71a44"
+  },
+  "quorum_pairs": {
+   "comparisons": 69967,
+   "disagreements": 0,
+   "domain": "4 identities, every weight 0..3 (256 records), every pair of voter sets (65536 pairs)",
+   "expected_errors": 0,
+   "first_disagreements": [],
+   "one_fifth_bound_violations": 0,
+   "pairs_both_at_sixty_percent": 11659,
+   "pairs_exactly_at_one_fifth": 120,
+   "set_pairs": 65536,
+   "transcript_sha256": "dfcf7775858bf4dbadf327fd9c3056ccba3d12f8ea2700521aa13f3deed0ff0a"
+  },
+  "threshold_grid": {
+   "comparisons": 1891,
+   "disagreements": 0,
+   "domain": "sixty_percent for every 0 <= stake <= total <= 60",
+   "expected_errors": 0,
+   "first_disagreements": [],
+   "transcript_sha256": "753b52bd229437e2dd5eb55a885cef729cd8867e4ed6f41245a2a276483a203a"
+  }
+ },
+ "fault_injection": {
+  "baseline_model_faults": 12,
+  "faults": 21,
+  "results": [
+   {
+    "baseline_fixtures_failing": [
+     "QI-10",
+     "JE-02",
+     "JE-05",
+     "JE-08",
+     "JE-09"
+    ],
+    "fault": "strict-threshold",
+    "meaning": "exactly 60% no longer passes",
+    "model": "baseline",
+    "review_fixtures_failing": [
+     "TH-01",
+     "TH-12",
+     "TH-13",
+     "TH-14",
+     "U-01"
+    ]
+   },
+   {
+    "baseline_fixtures_failing": [],
+    "fault": "round-down",
+    "meaning": "threshold rounded down to an integer",
+    "model": "baseline",
+    "review_fixtures_failing": [
+     "TH-04",
+     "TH-06",
+     "TH-08",
+     "TH-10",
+     "TH-11",
+     "U-01",
+     "U-05",
+     "U-14"
+    ]
+   },
+   {
+    "baseline_fixtures_failing": [],
+    "fault": "divide-first",
+    "meaning": "integer division before multiplying",
+    "model": "baseline",
+    "review_fixtures_failing": [
+     "TH-04",
+     "TH-06",
+     "TH-08",
+     "TH-10",
+     "TH-11",
+     "U-03",
+     "U-04",
+     "U-06",
+     "U-07",
+     "U-14",
+     "U-15",
+     "U-16"
+    ]
+   },
+   {
+    "baseline_fixtures_failing": [
+     "QI-09",
+     "JE-02",
+     "JE-03",
+     "JE-04",
+     "JE-07"
+    ],
+    "fault": "majority",
+    "meaning": "50% in place of 60%",
+    "model": "baseline",
+    "review_fixtures_failing": [
+     "TH-04",
+     "TH-06",
+     "TH-08",
+     "TH-10",
+     "TH-15",
+     "TH-16",
+     "TH-17",
+     "U-02",
+     "U-03",
+     "U-04",
+     "U-06"
+    ]
+   },
+   {
+    "baseline_fixtures_failing": [
+     "JE-03",
+     "JE-07"
+    ],
+    "fault": "epoch-e-only",
+    "meaning": "second tally dropped",
+    "model": "baseline",
+    "review_fixtures_failing": [
+     "TH-15",
+     "U-15"
+    ]
+   },
+   {
+    "baseline_fixtures_failing": [
+     "JE-02",
+     "JE-03",
+     "JE-04",
+     "JE-07"
+    ],
+    "fault": "either-epoch",
+    "meaning": "one epoch is enough",
+    "model": "baseline",
+    "review_fixtures_failing": [
+     "TH-15",
+     "TH-16",
+     "TH-17",
+     "U-14",
+     "U-15"
+    ]
+   },
+   {
+    "baseline_fixtures_failing": [],
+    "fault": "wrong-total",
+    "meaning": "E+1 stake measured against the total of E",
+    "model": "baseline",
+    "review_fixtures_failing": [
+     "TH-14",
+     "TH-15"
+    ]
+   },
+   {
+    "baseline_fixtures_failing": [
+     "JE-03"
+    ],
+    "fault": "pooled-epochs",
+    "meaning": "both epochs pooled into one ratio",
+    "model": "baseline",
+    "review_fixtures_failing": [
+     "U-14"
+    ]
+   },
+   {
+    "baseline_fixtures_failing": [],
+    "fault": "no-commitment",
+    "meaning": "commitment ignored",
+    "model": "baseline",
+    "review_fixtures_failing": [
+     "FN-R1"
+    ]
+   },
+   {
+    "baseline_fixtures_failing": [],
+    "fault": "no-possession",
+    "meaning": "proof of possession ignored",
+    "model": "baseline",
+    "review_fixtures_failing": [
+     "FN-R2"
+    ]
+   },
+   {
+    "baseline_fixtures_failing": [],
+    "fault": "no-signature",
+    "meaning": "signature ignored",
+    "model": "baseline",
+    "review_fixtures_failing": [
+     "FN-R3"
+    ]
+   },
+   {
+    "baseline_fixtures_failing": [
+     "FN-03"
+    ],
+    "fault": "no-thresholds",
+    "meaning": "thresholds ignored",
+    "model": "baseline",
+    "review_fixtures_failing": [
+     "FN-R4"
+    ]
+   },
+   {
+    "fault": "ballots-summed",
+    "meaning": "repeated ballots of voter 1 are summed",
+    "model": "labelled",
+    "review_fixtures_failing": [
+     "BA-02"
+    ]
+   },
+   {
+    "fault": "any-epoch-member",
+    "meaning": "S includes voters admitted in one epoch only",
+    "model": "labelled",
+    "review_fixtures_failing": [
+     "BA-08",
+     "BA-09",
+     "BA-10"
+    ]
+   },
+   {
+    "fault": "label-ignored",
+    "meaning": "record labels not checked",
+    "model": "labelled",
+    "review_fixtures_failing": [
+     "LK-02",
+     "LK-03",
+     "LK-04",
+     "LK-06",
+     "MX-04"
+    ]
+   },
+   {
+    "fault": "label-any-later",
+    "meaning": "any later record accepted",
+    "model": "labelled",
+    "review_fixtures_failing": [
+     "LK-03",
+     "LK-06"
+    ]
+   },
+   {
+    "fault": "single-epoch-chain",
+    "meaning": "chain accepts single-epoch evidence",
+    "model": "labelled",
+    "review_fixtures_failing": [
+     "LK-05",
+     "MX-02",
+     "MX-03",
+     "MX-05"
+    ]
+   },
+   {
+    "fault": "verdict-ignored",
+    "meaning": "a failed proof counts for its epoch",
+    "model": "labelled",
+    "review_fixtures_failing": [
+     "CO-11",
+     "MX-04",
+     "MX-05"
+    ]
+   },
+   {
+    "fault": "gap-skipped",
+    "meaning": "a missing epoch 2 does not stop the count",
+    "model": "labelled",
+    "review_fixtures_failing": [
+     "CO-04",
+     "CO-07",
+     "CO-11",
+     "MX-04"
+    ]
+   },
+   {
+    "fault": "arrival-order",
+    "meaning": "late proofs cannot fill a gap",
+    "model": "labelled",
+    "review_fixtures_failing": [
+     "CO-02",
+     "CO-03",
+     "CO-05",
+     "CO-09",
+     "CO-10",
+     "MX-05"
+    ]
+   },
+   {
+    "fault": "count-proofs",
+    "meaning": "proofs counted by position, labels unused",
+    "model": "labelled",
+    "review_fixtures_failing": [
+     "CO-04",
+     "CO-06",
+     "CO-07",
+     "CO-08",
+     "CO-09",
+     "CO-10",
+     "CO-12",
+     "MX-05"
+    ]
+   }
+  ],
+  "undetected_by_review_fixtures": [],
+  "undetected_by_the_38_baseline_cases": [
+   "round-down",
+   "divide-first",
+   "wrong-total",
+   "no-commitment",
+   "no-possession",
+   "no-signature"
+  ]
+ },
+ "fixtures": {
+  "as_expected": 74,
+  "by_group": {
+   "ballots": {
+    "as_expected": 14,
+    "cases": 14,
+    "negative": 10
+   },
+   "continuity": {
+    "as_expected": 12,
+    "cases": 12,
+    "negative": 7
+   },
+   "epoch-link": {
+    "as_expected": 6,
+    "cases": 6,
+    "negative": 5
+   },
+   "four-notions": {
+    "as_expected": 4,
+    "cases": 4,
+    "negative": 4
+   },
+   "mixed-evidence": {
+    "as_expected": 5,
+    "cases": 5,
+    "negative": 4
+   },
+   "threshold": {
+    "as_expected": 17,
+    "cases": 17,
+    "negative": 10
+   },
+   "u64-boundary": {
+    "as_expected": 16,
+    "cases": 16,
+    "negative": 12
+   }
+  },
+  "cases": 74,
+  "crust_eval_calls": 94,
+  "negative_cases": 52,
+  "results": [
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "223dfe1631182c722fa873cc4e50542cec9ace29f5f92d4a808fa2f56ea4de9d"
+    ],
+    "group": "threshold",
+    "id": "TH-01",
+    "negative": false,
+    "observed": [
+     "ok",
+     true
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "6e272e9b29e1d71fc34d4d09b8d4d40c083ff2f1e0ce57327fc812a7b5543fd8"
+    ],
+    "group": "threshold",
+    "id": "TH-02",
+    "negative": true,
+    "observed": [
+     "ok",
+     false
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "32314cf86c327af06bf085428e0c88b126fcbe954acb7703d9f73dad0374fad7"
+    ],
+    "group": "threshold",
+    "id": "TH-03",
+    "negative": false,
+    "observed": [
+     "ok",
+     true
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "372e5ccfb2fdef89699b4889bd1dcd36e8e95720a70b9a4f7d3d95ffe4225528"
+    ],
+    "group": "threshold",
+    "id": "TH-04",
+    "negative": true,
+    "observed": [
+     "ok",
+     false
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "075c6c76643d46419048745ea85dd21e48b47d02adc622ff54e50d5ec3a97289"
+    ],
+    "group": "threshold",
+    "id": "TH-05",
+    "negative": false,
+    "observed": [
+     "ok",
+     true
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "0e1e7cfce30ff9bb4dfd81ac8a6942a08f461387aa724b1dbaaa5003ee27f787"
+    ],
+    "group": "threshold",
+    "id": "TH-06",
+    "negative": true,
+    "observed": [
+     "ok",
+     false
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "6fb1891f0d264cbe1288135fce7121f84a48b529eadb34885e6be39b871baf84"
+    ],
+    "group": "threshold",
+    "id": "TH-07",
+    "negative": false,
+    "observed": [
+     "ok",
+     true
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "038fd7bf380f2fcc08687440ea4579860d34ff332696d7a68f4b8d535c7237ea"
+    ],
+    "group": "threshold",
+    "id": "TH-08",
+    "negative": true,
+    "observed": [
+     "ok",
+     false
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "db611b2b9a56ab538aca1220a7ca4b586fd135af4cb3bb5f9589e3341663af1c"
+    ],
+    "group": "threshold",
+    "id": "TH-09",
+    "negative": false,
+    "observed": [
+     "ok",
+     true
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "c7f1e1585f1f272e12190f85e4887a535b98a5bf56f7507b557ab57366d72b16"
+    ],
+    "group": "threshold",
+    "id": "TH-10",
+    "negative": true,
+    "observed": [
+     "ok",
+     false
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "0799dd053a46816d85d5b14ae179ef4fbcc30bdb33565a2d6d10ff0aad729290"
+    ],
+    "group": "threshold",
+    "id": "TH-11",
+    "negative": true,
+    "observed": [
+     "ok",
+     false
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "35d3be52a778499e5b10b642d2fb9145eaba6dc338cc1f5236028a028fd339d0"
+    ],
+    "group": "threshold",
+    "id": "TH-12",
+    "negative": true,
+    "observed": [
+     "ok",
+     true
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "b642fc0100868adab50663666a2ae825ea505ed19691524c009945da926a6ae8"
+    ],
+    "group": "threshold",
+    "id": "TH-13",
+    "negative": false,
+    "observed": [
+     "ok",
+     true
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "4d59426c9e2d426dccf9ff09ca8afc60d6d97f627d0362d5a64239c81c7b0534"
+    ],
+    "group": "threshold",
+    "id": "TH-14",
+    "negative": false,
+    "observed": [
+     "ok",
+     true
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "3445ee2ed312466f967286b0ee911c10a6dce434882e4f616f4386f78d4e7745"
+    ],
+    "group": "threshold",
+    "id": "TH-15",
+    "negative": true,
+    "observed": [
+     "ok",
+     false
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "ee031d950acc7337793a9cad18b3c364b6caae9646add95fd9a7de535c96374a"
+    ],
+    "group": "threshold",
+    "id": "TH-16",
+    "negative": true,
+    "observed": [
+     "ok",
+     false
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "ea755f57c99fc96a21d773a64717db65ba8c359fa78437cc768aa8f55c4e55cc"
+    ],
+    "group": "threshold",
+    "id": "TH-17",
+    "negative": true,
+    "observed": [
+     "ok",
+     false
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "22e62fff6397da46b0731d8b940d03c1635b50318ffa836079912b53c39e5fcb"
+    ],
+    "group": "u64-boundary",
+    "id": "U-01",
+    "negative": false,
+    "observed": [
+     "ok",
+     true
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "8a08a3dbc3ec922a4ba402fb72eb0aa96923b3c45d70d9969dfe8ea2c61d74fc"
+    ],
+    "group": "u64-boundary",
+    "id": "U-02",
+    "negative": true,
+    "observed": [
+     "ok",
+     false
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "2144fe690ceef677d31bf034196efa289e06f73650d9b9ac9ac3684439277a31"
+    ],
+    "group": "u64-boundary",
+    "id": "U-03",
+    "negative": true,
+    "observed": [
+     "error",
+     "ArithmeticOverflow"
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "1af83df9d09681bb8e944df685e42d568747241a8041b205b0a8a1b24cfd80b5"
+    ],
+    "group": "u64-boundary",
+    "id": "U-04",
+    "negative": true,
+    "observed": [
+     "error",
+     "ArithmeticOverflow"
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "1666c36a5c0a18cb2441769dc2db8f0fcec3c9b03bbdb51ff80e30d08c0bcbf5"
+    ],
+    "group": "u64-boundary",
+    "id": "U-05",
+    "negative": false,
+    "observed": [
+     "ok",
+     true
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "3a0d282f0ba820f8f97a0c7d3adad97472dd1838508dcc36a8cc760ecea1ac09"
+    ],
+    "group": "u64-boundary",
+    "id": "U-06",
+    "negative": true,
+    "observed": [
+     "error",
+     "ArithmeticOverflow"
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "4725ce44c7971ca18ba82dedc71eb0276b4648c74e283280322a74748c6f61e7"
+    ],
+    "group": "u64-boundary",
+    "id": "U-07",
+    "negative": true,
+    "observed": [
+     "error",
+     "ArithmeticOverflow"
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "d1ccdd177a16c6eb49b5615f829e692fab7c104417e7841128cfe7e79100d07f"
+    ],
+    "group": "u64-boundary",
+    "id": "U-08",
+    "negative": true,
+    "observed": [
+     "error",
+     "TypeMismatch"
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "30992d419768d3acd9a8f4435ba77731d4f48ad499b3ea7675303f3fc95907fd"
+    ],
+    "group": "u64-boundary",
+    "id": "U-09",
+    "negative": false,
+    "observed": [
+     "ok",
+     18446744073709551615
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "3a462c66bb2a30fd8a12f5f3eafc18853e23a8968a179be0ac1712876065de68"
+    ],
+    "group": "u64-boundary",
+    "id": "U-10",
+    "negative": true,
+    "observed": [
+     "error",
+     "ArithmeticOverflow"
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "2492d381df6c5a44845295e37b732644411f359aabe08a515ac563491a6de5ea"
+    ],
+    "group": "u64-boundary",
+    "id": "U-11",
+    "negative": false,
+    "observed": [
+     "ok",
+     18446744073709551615
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "f86066150ca28d014b255afa029593e5a3b38b529b89c9e40f6a08c5d2a3e5d0"
+    ],
+    "group": "u64-boundary",
+    "id": "U-12",
+    "negative": true,
+    "observed": [
+     "error",
+     "ArithmeticOverflow"
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "ec3dd81c764099f5eb50056998cd0cc25afb0e417aa8f940031088c473982135"
+    ],
+    "group": "u64-boundary",
+    "id": "U-13",
+    "negative": true,
+    "observed": [
+     "error",
+     "ArithmeticOverflow"
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "602d0e9142e95496b05928fe5ebdc1dd8f016069cd7d2bc312f179db02bc03c4"
+    ],
+    "group": "u64-boundary",
+    "id": "U-14",
+    "negative": true,
+    "observed": [
+     "ok",
+     false
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "4a4b3bffebf66c48d6243c28ce8c3c0c1047c0b0ef6202aa6b8c7d49e0f26d25"
+    ],
+    "group": "u64-boundary",
+    "id": "U-15",
+    "negative": true,
+    "observed": [
+     "error",
+     "ArithmeticOverflow"
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "115b2f49d2676570de1f7e4a15d8476b273b3946d10b7770dcffec57ebf5126e"
+    ],
+    "group": "u64-boundary",
+    "id": "U-16",
+    "negative": true,
+    "observed": [
+     "error",
+     "ArithmeticOverflow"
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "d8a63b093b797f6de91e438ef327b22268492900b4f313d0bb4fc3985ce6ed16"
+    ],
+    "group": "ballots",
+    "id": "BA-01",
+    "negative": false,
+    "observed": [
+     "ok",
+     59
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "c542e82d227365535cafa01dc93acdb052e619d893683576daaa2df9143bb1fa"
+    ],
+    "group": "ballots",
+    "id": "BA-02",
+    "negative": true,
+    "observed": [
+     "ok",
+     59
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "49a684818a5409b1f30f5d9fc38eab88a8bd924a0c115e29bcf03773b676480a"
+    ],
+    "group": "ballots",
+    "id": "BA-03",
+    "negative": false,
+    "observed": [
+     "ok",
+     100
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "5ee93a04c6acdaf7074577755b09827001675d943eb1d57099e114d2f56c2402"
+    ],
+    "group": "ballots",
+    "id": "BA-04",
+    "negative": true,
+    "observed": [
+     "ok",
+     0
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "6c076858fdcc682602c6db1f565d402ef32b0b340d7eb238eb969763aa599e85"
+    ],
+    "group": "ballots",
+    "id": "BA-05",
+    "negative": true,
+    "observed": [
+     "ok",
+     false
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "80aca2574dc8065f93a9323f2b8a5116078e589b4a42e1edf18161f89e41d25c"
+    ],
+    "group": "ballots",
+    "id": "BA-06",
+    "negative": true,
+    "observed": [
+     "ok",
+     false
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "fec8bcae0e7f70b14853ed1ef48c5df6886350359a10172b40cda8edc8504377"
+    ],
+    "group": "ballots",
+    "id": "BA-07",
+    "negative": false,
+    "observed": [
+     "ok",
+     true
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "fa5e4fa2e185394167fe50b143481bb4e2b22f01082c3aadf3f9b6c6ac30f1e8"
+    ],
+    "group": "ballots",
+    "id": "BA-08",
+    "negative": true,
+    "observed": [
+     "ok",
+     false
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "c883cb6f1d7294938cb2655be647032cab19f6cfe4913e244ccde9f8b7d93073"
+    ],
+    "group": "ballots",
+    "id": "BA-09",
+    "negative": true,
+    "observed": [
+     "ok",
+     false
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "cc380794581a89a194abccff5649e8df41c94962d27dfa10df2fe7c98a493ff9"
+    ],
+    "group": "ballots",
+    "id": "BA-10",
+    "negative": true,
+    "observed": [
+     "ok",
+     false
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "4e37c4de9ec257de003760237bbd085872957d57d1f3d8feabc36a108ed2870c"
+    ],
+    "group": "ballots",
+    "id": "BA-11",
+    "negative": false,
+    "observed": [
+     "ok",
+     true
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "1be97eb2a07ce7f864041aa9f5ddb934a71cde78a9b26640531ee45ced1a6dc2"
+    ],
+    "group": "ballots",
+    "id": "BA-12",
+    "negative": true,
+    "observed": [
+     "ok",
+     false
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "4ac17414f4521238c28e17323ae12f55dc607e56a62d9f2c3cf583eb6524e549"
+    ],
+    "group": "ballots",
+    "id": "BA-13",
+    "negative": true,
+    "observed": [
+     "ok",
+     false
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "33a05f3a2ce94c5112c26bb0876d521f2b3201e6cf1e8c184d1160dbe1deef6b"
+    ],
+    "group": "ballots",
+    "id": "BA-14",
+    "negative": true,
+    "observed": [
+     "ok",
+     true
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "0a038ae32a320ed537a8210c02fe4ba960c51e0a323c5567127c0b669ac93a13"
+    ],
+    "group": "epoch-link",
+    "id": "LK-01",
+    "negative": false,
+    "observed": [
+     "ok",
+     true
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "a59921c574316840f15e431e8860c27e08bf561dbc88242d6f5db0a552532da7"
+    ],
+    "group": "epoch-link",
+    "id": "LK-02",
+    "negative": true,
+    "observed": [
+     "ok",
+     false
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "2c627bb9ebf9c3806352c90f06773ff91aeb2cde6978ab56a9f0b33309b76509"
+    ],
+    "group": "epoch-link",
+    "id": "LK-03",
+    "negative": true,
+    "observed": [
+     "ok",
+     false
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "9ca3bfed3af9f46c7e25b9a6baae6072c4a08b206a04f9a9b608a0dbb0042084"
+    ],
+    "group": "epoch-link",
+    "id": "LK-04",
+    "negative": true,
+    "observed": [
+     "ok",
+     false
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "945f283de6f5ffc903924a8a285c24fc14440b55516855f4b5e05c11c401ad13"
+    ],
+    "group": "epoch-link",
+    "id": "LK-05",
+    "negative": true,
+    "observed": [
+     "ok",
+     false
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "aa71b6b6e9fb57d8af602cf1a4232944ce5e6843cd7eb3db2074cfbdb37fd45f"
+    ],
+    "group": "epoch-link",
+    "id": "LK-06",
+    "negative": true,
+    "observed": [
+     "error",
+     "ArithmeticOverflow"
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "5e7522e78b50f1dcfffd40c7f45b125ff14a350a0b5a17c2f00d26b84d02c036"
+    ],
+    "group": "continuity",
+    "id": "CO-01",
+    "negative": false,
+    "observed": [
+     "ok",
+     4
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "6bf5affda4ba9888f44e8ad8df727a4e9bd3d7936a60d5e94ddf836c330d4170"
+    ],
+    "group": "continuity",
+    "id": "CO-02",
+    "negative": false,
+    "observed": [
+     "ok",
+     4
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "b0580382a7a8459584faff6918630bdbc4de400fcdcfc46223e3bcb0d8eb38e5"
+    ],
+    "group": "continuity",
+    "id": "CO-03",
+    "negative": false,
+    "observed": [
+     "ok",
+     4
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "aacbf4b392f00303e642cbb6b56d9bfe9598c51e8a10a284de2d797e9b04dace"
+    ],
+    "group": "continuity",
+    "id": "CO-04",
+    "negative": true,
+    "observed": [
+     "ok",
+     1
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "331867c0ba14b8b2c2136482c302ed006346b65d39fea24512b4c5a19a5e3381"
+    ],
+    "group": "continuity",
+    "id": "CO-05",
+    "negative": false,
+    "observed": [
+     "ok",
+     4
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "9d4f436bd4007ec30d88a31a9f3b300732c3d60ac540bd9267c02ed370d42174"
+    ],
+    "group": "continuity",
+    "id": "CO-06",
+    "negative": true,
+    "observed": [
+     "ok",
+     2
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "c992a6ace32b25d046c8c909f919d01ee16c023f3394042221545f6e4c04c16b"
+    ],
+    "group": "continuity",
+    "id": "CO-07",
+    "negative": true,
+    "observed": [
+     "ok",
+     1
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "72ffd9ece095604d7b80b4405ffae3fc348467820426ac3c019f23641b803b36"
+    ],
+    "group": "continuity",
+    "id": "CO-08",
+    "negative": true,
+    "observed": [
+     "ok",
+     0
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "5a8ec8b62644c21f15e30e51f88b7577c5c6ba91a073b0c9261316a3a61bcf6f"
+    ],
+    "group": "continuity",
+    "id": "CO-09",
+    "negative": true,
+    "observed": [
+     "ok",
+     3
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "bd8040880eb8faa593889b89d5d0f9e3298db39619eedc6137130ba45b347fe1"
+    ],
+    "group": "continuity",
+    "id": "CO-10",
+    "negative": false,
+    "observed": [
+     "ok",
+     3
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "532b371bb128579112b54ce69eedce6d3f4721e63fb469ccb92004cc4ced6ba9"
+    ],
+    "group": "continuity",
+    "id": "CO-11",
+    "negative": true,
+    "observed": [
+     "ok",
+     1
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "02786b43c14f4894493a791fcfea204c44624b1c0f97e33e2c80b6630416418b"
+    ],
+    "group": "continuity",
+    "id": "CO-12",
+    "negative": true,
+    "observed": [
+     "ok",
+     3
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "ad49be387bb5b5e8e635e88953f02b936d61f82b59a415afe8375974dc98d0ac",
+     "0a038ae32a320ed537a8210c02fe4ba960c51e0a323c5567127c0b669ac93a13",
+     "53f89d37bbe39920082010f8c58afe6a2b8e1329aad56ad2e7c37a88213f5943",
+     "629b687745100406d2cd53eb4260a2aa9430dcc37031ab2e43b055fe93487cb6",
+     "5e7522e78b50f1dcfffd40c7f45b125ff14a350a0b5a17c2f00d26b84d02c036"
+    ],
+    "group": "mixed-evidence",
+    "id": "MX-01",
+    "negative": false,
+    "observed": {
+     "direct": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "last": 4
+    }
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "ad49be387bb5b5e8e635e88953f02b936d61f82b59a415afe8375974dc98d0ac",
+     "0a038ae32a320ed537a8210c02fe4ba960c51e0a323c5567127c0b669ac93a13",
+     "6888785a45c2b8b3b94f8ec16a68dc7cdfc5c80825d7785888be00b545ba78ee",
+     "629b687745100406d2cd53eb4260a2aa9430dcc37031ab2e43b055fe93487cb6",
+     "d551a525a04f360ff64538ab2a22386e69ed0bb6f4ee1af8dac903764682bb13"
+    ],
+    "group": "mixed-evidence",
+    "id": "MX-02",
+    "negative": true,
+    "observed": {
+     "direct": [
+      true,
+      true,
+      false,
+      true
+     ],
+     "last": 2
+    }
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "2a4033025803d7150eeec00ef29c52b7222487bf0a8e2f3c7e381525634b1cb9",
+     "0a038ae32a320ed537a8210c02fe4ba960c51e0a323c5567127c0b669ac93a13",
+     "53f89d37bbe39920082010f8c58afe6a2b8e1329aad56ad2e7c37a88213f5943",
+     "629b687745100406d2cd53eb4260a2aa9430dcc37031ab2e43b055fe93487cb6",
+     "cb60ec93aa60b76df7db21529a18b0474e924417d44329c1953eb41477781729"
+    ],
+    "group": "mixed-evidence",
+    "id": "MX-03",
+    "negative": true,
+    "observed": {
+     "direct": [
+      false,
+      true,
+      true,
+      true
+     ],
+     "last": 0
+    }
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "ad49be387bb5b5e8e635e88953f02b936d61f82b59a415afe8375974dc98d0ac",
+     "a59921c574316840f15e431e8860c27e08bf561dbc88242d6f5db0a552532da7",
+     "53f89d37bbe39920082010f8c58afe6a2b8e1329aad56ad2e7c37a88213f5943",
+     "629b687745100406d2cd53eb4260a2aa9430dcc37031ab2e43b055fe93487cb6",
+     "532b371bb128579112b54ce69eedce6d3f4721e63fb469ccb92004cc4ced6ba9"
+    ],
+    "group": "mixed-evidence",
+    "id": "MX-04",
+    "negative": true,
+    "observed": {
+     "direct": [
+      true,
+      false,
+      true,
+      true
+     ],
+     "last": 1
+    }
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "629b687745100406d2cd53eb4260a2aa9430dcc37031ab2e43b055fe93487cb6",
+     "6888785a45c2b8b3b94f8ec16a68dc7cdfc5c80825d7785888be00b545ba78ee",
+     "ad49be387bb5b5e8e635e88953f02b936d61f82b59a415afe8375974dc98d0ac",
+     "0a038ae32a320ed537a8210c02fe4ba960c51e0a323c5567127c0b669ac93a13",
+     "276399d90fb78562b908e8cea6440d781bff322b7cb4452a2d350f26132a96ae"
+    ],
+    "group": "mixed-evidence",
+    "id": "MX-05",
+    "negative": true,
+    "observed": {
+     "direct": [
+      true,
+      false,
+      true,
+      true
+     ],
+     "last": 2
+    }
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "a4ff0218057524dbb478dda0417b955616d080dedd72d76a16be7562352830fc"
+    ],
+    "group": "four-notions",
+    "id": "FN-R1",
+    "negative": true,
+    "observed": [
+     "ok",
+     false
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "43f09ab3519ff253c9fd29b564cf7b25185687282f13a4ddf6fb44949e83326a"
+    ],
+    "group": "four-notions",
+    "id": "FN-R2",
+    "negative": true,
+    "observed": [
+     "ok",
+     false
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "c6d77f8dfd2a5755e2d61a7fd89ffad26387765f98859bfa5793d1436e029aa8"
+    ],
+    "group": "four-notions",
+    "id": "FN-R3",
+    "negative": true,
+    "observed": [
+     "ok",
+     false
+    ]
+   },
+   {
+    "as_expected": true,
+    "crust_eval_sha256": [
+     "468cd56f29fdee6d6c6ab920c0b0a18db09b660b1d5129426ecee71e31069648"
+    ],
+    "group": "four-notions",
+    "id": "FN-R4",
+    "negative": true,
+    "observed": [
+     "ok",
+     false
+    ]
+   }
+  ]
+ },
+ "pinned": {
+  "baseline_crypto_notes": "0a48c5bb0e06e9c346c5635406d912532f75fbc8",
+  "crust": "78c48dfa9612232755bfd5c9d8ab7ab1c8e88c96",
+  "crust_launcher_sha256": "3633d642c1d3f11019575049802638884ebbb92bc98379370617549b1fd02fea",
+  "lean": "4.36.0",
+  "simd_0772_merge_commit": "22a89cbdb526db9f08ec05e5cc3f813ade5e5568"
+ },
+ "sampled": {
+  "direct_proof": {
+   "comparisons": 4000,
+   "disagreements": 0,
+   "domain": "direct_proof on u64 and on small values",
+   "expected_errors": 1082,
+   "first_disagreements": [],
+   "transcript_sha256": "2f158c156c8d2c0b49055ebd1778ae7b679e52edcc64e19ca98ff5c84e7b98a4"
+  },
+  "generator": "SHA-256 counter",
+  "joint_from_ballots": {
+   "comparisons": 4000,
+   "disagreements": 0,
+   "domain": "5 ballots with repeats and unknown ids, weights below 2^1 to 2^64",
+   "expected_errors": 164,
+   "first_disagreements": [],
+   "transcript_sha256": "306dcb47d52db7b047bbcf400390cc216c439b0ce4b39810f9919c3b13d48a94"
+  },
+  "linked_direct": {
+   "comparisons": 4000,
+   "disagreements": 0,
+   "domain": "epoch labels over u64, second label from E-1 to E+2",
+   "expected_errors": 307,
+   "first_disagreements": [],
+   "transcript_sha256": "0bef1cbbe515bd75dcd0432be07196133bec17ecd854f7ce5d0df99bede0f2d3"
+  },
+  "rounds_per_test": 4000,
+  "seed": "simd-0772-review-1",
+  "six_identity_quorums": {
+   "comparisons": 16000,
+   "disagreements": 0,
+   "domain": "6 identities, weights below 2^1 to 2^61, two random voter sets",
+   "expected_errors": 0,
+   "first_disagreements": [],
+   "one_fifth_bound_violations": 0,
+   "pairs_both_at_sixty_percent": 2381,
+   "transcript_sha256": "c1ee26f8c1f508166c8cfc57e6c355972b257ed8166676853ffd0ef225aa3e19"
+  },
+  "threshold_u64": {
+   "comparisons": 4000,
+   "disagreements": 0,
+   "domain": "sixty_percent on u64, two thirds within one unit of 60%",
+   "expected_errors": 1146,
+   "first_disagreements": [],
+   "transcript_sha256": "bdb655945264aabc42b1675ae5418991427b2eca0abb445f49b16001a41074b4"
+  },
+  "union_slack": {
+   "comparisons": 4000,
+   "disagreements": 0,
+   "domain": "union_slack on u64 and on small values",
+   "expected_errors": 2437,
+   "first_disagreements": [],
+   "transcript_sha256": "4cc1159845685f42ceed8f8a5dc162b608f5efcd677157ad337d2c601584cf9a"
+  }
+ },
+ "schema": "simd-0772-independent-review/v1",
+ "scope": "Offline, synthetic, abstract model only. No signature, client, network or consensus result.",
+ "shared_functions": {
+  "baseline_spec_functions": 9,
+  "differing": [],
+  "labelled_model_functions_shared_with_baseline": [
+   "counted",
+   "direct_proof",
+   "last_reported_epoch",
+   "reported1",
+   "reported2",
+   "reported3",
+   "reported4",
+   "sixty_percent"
+  ],
+  "method": "typed Crust IR of each function compared",
+  "review_spec_functions": 16
+ },
+ "theorems": {
+  "arithmetic": "unbounded Nat, not u64",
+  "baseline": {
+   "forbidden_constructs": [],
+   "lean": "4.36.0",
+   "lean_recorded_in_committed_receipt": "4.37.1",
+   "obligations": 16,
+   "proved": 16,
+   "receipt": "baseline-lean-4.36.0.receipt.json",
+   "receipt_sha256": "cd8b84f4736eeac9e04acf13296375a85843af1dce27f06e7b5caf023f773490",
+   "results": [
+    {
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_in_committed_receipt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "name": "quorum_intersection_at_least_one_fifth",
+     "statement": "∀ (wA wB total overlap : Nat), 5 * wA ≥ 3 * total → 5 * wB ≥ 3 * total → wA + wB ≤ total + overlap → 5 * overlap ≥ total",
+     "status": "proved",
+     "supplied_proof_accepted": true
+    },
+    {
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_in_committed_receipt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "name": "quorum_intersection_via_threshold_fn",
+     "statement": "∀ (wA wB total overlap : Nat), sixty_percent wA total = true → sixty_percent wB total = true → wA + wB ≤ total + overlap → 5 * overlap ≥ total",
+     "status": "proved",
+     "supplied_proof_accepted": true
+    },
+    {
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_in_committed_receipt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "name": "small_overlap_rules_out_two_quorums",
+     "statement": "∀ (wA wB total overlap : Nat), 5 * overlap < total → wA + wB ≤ total + overlap → 5 * wA < 3 * total ∨ 5 * wB < 3 * total",
+     "status": "proved",
+     "supplied_proof_accepted": true
+    },
+    {
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_in_committed_receipt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "name": "overlap_exceeds_part_below_one_fifth",
+     "statement": "∀ (overlap total part : Nat), 5 * overlap ≥ total → 5 * part < total → part < overlap",
+     "status": "proved",
+     "supplied_proof_accepted": true
+    },
+    {
+     "axioms": [],
+     "axioms_in_committed_receipt": [],
+     "name": "joint_rule_rejects_60_and_59",
+     "statement": "direct_proof 60 100 59 100 = false ∧ single_epoch_only 60 100 = true",
+     "status": "proved",
+     "supplied_proof_accepted": true
+    },
+    {
+     "axioms": [],
+     "axioms_in_committed_receipt": [],
+     "name": "joint_rule_accepts_60_and_60",
+     "statement": "direct_proof 60 100 60 100 = true",
+     "status": "proved",
+     "supplied_proof_accepted": true
+    },
+    {
+     "axioms": [],
+     "axioms_in_committed_receipt": [],
+     "name": "joint_rule_rejects_59_and_60",
+     "statement": "direct_proof 59 100 60 100 = false",
+     "status": "proved",
+     "supplied_proof_accepted": true
+    },
+    {
+     "axioms": [
+      "propext"
+     ],
+     "axioms_in_committed_receipt": [
+      "propext"
+     ],
+     "name": "joint_rule_implies_single_epoch",
+     "statement": "∀ (a t b u : Nat), direct_proof a t b u = true → single_epoch_only a t = true",
+     "status": "proved",
+     "supplied_proof_accepted": true
+    },
+    {
+     "axioms": [
+      "propext"
+     ],
+     "axioms_in_committed_receipt": [
+      "propext"
+     ],
+     "name": "counted_weight_scope",
+     "statement": "∀ (w : Nat), counted true w = w ∧ counted false w = 0",
+     "status": "proved",
+     "supplied_proof_accepted": true
+    },
+    {
+     "axioms": [
+      "propext"
+     ],
+     "axioms_in_committed_receipt": [
+      "propext"
+     ],
+     "name": "gap_stops_later_reporting",
+     "statement": "∀ (d1 d3 d4 : Bool), reported2 d1 false = false ∧ reported3 d1 false d3 = false ∧ reported4 d1 false d3 d4 = false",
+     "status": "proved",
+     "supplied_proof_accepted": true
+    },
+    {
+     "axioms": [
+      "propext"
+     ],
+     "axioms_in_committed_receipt": [
+      "propext"
+     ],
+     "name": "first_gap_stops_all_reporting",
+     "statement": "∀ (d2 d3 d4 : Bool), reported1 false = false ∧ reported4 false d2 d3 d4 = false",
+     "status": "proved",
+     "supplied_proof_accepted": true
+    },
+    {
+     "axioms": [],
+     "axioms_in_committed_receipt": [],
+     "name": "unbroken_chain_reports",
+     "statement": "reported4 true true true true = true ∧ reported3 true true false = false",
+     "status": "proved",
+     "supplied_proof_accepted": true
+    },
+    {
+     "axioms": [],
+     "axioms_in_committed_receipt": [],
+     "name": "reporting_is_monotone_backwards",
+     "statement": "∀ (d1 d2 d3 d4 : Bool), reported4 d1 d2 d3 d4 = true → reported3 d1 d2 d3 = true ∧ reported2 d1 d2 = true ∧ reported1 d1 = true",
+     "status": "proved",
+     "supplied_proof_accepted": false
+    },
+    {
+     "axioms": [],
+     "axioms_in_committed_receipt": [],
+     "name": "commitment_alone_is_not_finality",
+     "statement": "∀ (p s t : Bool), finality_assertion_supported true false false false = false",
+     "status": "proved",
+     "supplied_proof_accepted": true
+    },
+    {
+     "axioms": [],
+     "axioms_in_committed_receipt": [],
+     "name": "signatures_without_thresholds_are_not_finality",
+     "statement": "finality_assertion_supported true true true false = false",
+     "status": "proved",
+     "supplied_proof_accepted": true
+    },
+    {
+     "axioms": [],
+     "axioms_in_committed_receipt": [],
+     "name": "all_four_conditions_support_assertion",
+     "statement": "finality_assertion_supported true true true true = true",
+     "status": "proved",
+     "supplied_proof_accepted": true
+    }
+   ]
+  },
+  "review": {
+   "forbidden_constructs": [],
+   "lean": "4.36.0",
+   "obligations": 6,
+   "proved": 6,
+   "receipt": "labelled_evidence.receipt.json",
+   "receipt_sha256": "282c956919a5cecf0af5e27826773b55460a5da950de6f2241e365857a6b99e8",
+   "results": [
+    {
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "name": "executable_quorums_share_one_fifth",
+     "statement": "∀ (a1 b1 a2 b2 a3 b3 a4 b4 a5 b5 a6 b6 : Bool) (w1 w2 w3 w4 w5 w6 : Nat), sixty_percent (stake6 a1 w1 a2 w2 a3 w3 a4 w4 a5 w5 a6 w6) (total6 w1 w2 w3 w4 w5 w6) = true → sixty_percent (stake6 b1 w1 b2 w2 b3 w3 b4 w4 b5 w5 b6 w6) (total6 w1 w2 w3 w4 w5 w6) = true → 5 * overlap6 a1 b1 w1 a2 b2 w2 a3 b3 w3 a4 b4 w4 a5 b5 w5 a6 b6 w6 ≥ total6 w1 w2 w3 w4 w5 w6",
+     "status": "proved",
+     "supplied_proof_accepted": true
+    },
+    {
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "name": "adjacent_direct_proofs_share_one_fifth",
+     "statement": "∀ (a1 b1 a2 b2 a3 b3 a4 b4 a5 b5 a6 b6 : Bool) (w1 w2 w3 w4 w5 w6 sE tE sL tL : Nat), direct_proof sE tE (stake6 a1 w1 a2 w2 a3 w3 a4 w4 a5 w5 a6 w6) (total6 w1 w2 w3 w4 w5 w6) = true → direct_proof (stake6 b1 w1 b2 w2 b3 w3 b4 w4 b5 w5 b6 w6) (total6 w1 w2 w3 w4 w5 w6) sL tL = true → 5 * overlap6 a1 b1 w1 a2 b2 w2 a3 b3 w3 a4 b4 w4 a5 b5 w5 a6 b6 w6 ≥ total6 w1 w2 w3 w4 w5 w6",
+     "status": "proved",
+     "supplied_proof_accepted": true
+    },
+    {
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "name": "u64_safe_domain",
+     "statement": "∀ (stake total : Nat), stake ≤ total → total ≤ 3689348814741910323 → 5 * stake ≤ 18446744073709551615 ∧ 3 * total ≤ 18446744073709551615",
+     "status": "proved",
+     "supplied_proof_accepted": true
+    },
+    {
+     "axioms": [],
+     "name": "assertion_needs_each_condition",
+     "statement": "∀ (c p s t : Bool), finality_assertion_supported c p s t = true ↔ (c = true ∧ p = true ∧ s = true ∧ t = true)",
+     "status": "proved",
+     "supplied_proof_accepted": true
+    },
+    {
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "name": "repeated_ballot_counts_once",
+     "statement": "∀ (b1 b2 b3 b4 w1 w2 w3 w4 : Nat), set_tally b1 b2 b3 b4 b1 w1 w2 w3 w4 = set_tally b1 b2 b3 b4 0 w1 w2 w3 w4",
+     "status": "proved",
+     "supplied_proof_accepted": true
+    },
+    {
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "name": "missing_epoch_two_stops_reporting",
+     "statement": "∀ (e1 e2 e3 e4 : Nat) (d1 d2 d3 d4 : Bool), has_direct 2 e1 d1 e2 d2 e3 d3 e4 d4 = false → last_from_labels e1 d1 e2 d2 e3 d3 e4 d4 ≤ 1",
+     "status": "proved",
+     "supplied_proof_accepted": true
+    }
+   ]
+  }
+ }
+}
