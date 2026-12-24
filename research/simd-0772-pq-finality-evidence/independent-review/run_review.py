@@ -354,7 +354,7 @@ FAULTS = [
     ("label-any-later", "labelled", "epochN == epochE + 1", "epochN > epochE", "any later record accepted"),
     ("single-epoch-chain", "labelled", "direct_proof(stakeE, totalE, stakeN, totalN)\n}\n\n// Four", "sixty_percent(stakeE, totalE)\n}\n\n// Four", "chain accepts single-epoch evidence"),
     ("verdict-ignored", "labelled", "(e2 == k && d2)", "e2 == k", "a failed proof counts for its epoch"),
-    ("gap-skipped", "labelled", "reported2(d1, d2) && d3", "reported1(d1) && d3", "epoch 3 reported without epoch 2"),
+    ("gap-skipped", "labelled", "if reported2(d1, d2) {", "if reported1(d1) {", "a missing epoch 2 does not stop the count"),
     ("arrival-order", "labelled", "(e1 == k && d1) || (e2 == k && d2) || (e3 == k && d3) || (e4 == k && d4)",
      "(k == 1 && e1 == k && d1) || (k == 2 && e2 == k && d2) || (k == 3 && e3 == k && d3) || (k == 4 && e4 == k && d4)", "late proofs cannot fill a gap"),
     ("count-proofs", "labelled", "(e1 == k && d1) || (e2 == k && d2) || (e3 == k && d3) || (e4 == k && d4)",
