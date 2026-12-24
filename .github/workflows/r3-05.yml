@@ -1,0 +1,43 @@
+name: R3-05 clean-room rerun
+on:
+  push:
+    branches: [ci-r3-05]
+permissions:
+  contents: read
+jobs:
+  baseline:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: ci, persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Lean 4.36.0
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch pinned sources
+        run: |
+          fetch() { git init -q "$1"; git -C "$1" fetch -q --depth 1 --filter=blob:none "https://github.com/$2.git" "$3"; [ -z "$4" ] || git -C "$1" sparse-checkout set "$4"; git -C "$1" -c "remote.origin.url=https://github.com/$2.git" -c remote.origin.promisor=true checkout -q "$3"; git -C "$1" rev-parse HEAD; }
+          fetch crust Solizardking/Crust 78c48dfa9612232755bfd5c9d8ab7ab1c8e88c96 ""
+          fetch notes Solizardking/crypto-notes 0a48c5bb0e06e9c346c5635406d912532f75fbc8 research/simd-0772-pq-finality-evidence
+          uname -a; python3 --version
+      - name: Baseline check.sh
+        env: { CRUST: "${{ github.workspace }}/crust/crust" }
+        run: |
+          cd notes/research/simd-0772-pq-finality-evidence
+          time ./check.sh
+          git status --short
+      - name: Compare every receipt with the committed one
+        env: { CRUST: "${{ github.workspace }}/crust/crust" }
+        run: |
+          cd notes/research/simd-0772-pq-finality-evidence
+          python3 run_fixtures.py --out "$RUNNER_TEMP/fx" | tail -1
+          "$CRUST" prove spec/pq_finality_model.crust --out "$RUNNER_TEMP/proof.json" | tail -3
+          python3 "$GITHUB_WORKSPACE/ci/.github/r3-05/compare.py" . "$RUNNER_TEMP/fx" "$RUNNER_TEMP/proof.json"
